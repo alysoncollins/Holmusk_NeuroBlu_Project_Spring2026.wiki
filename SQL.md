@@ -3,31 +3,48 @@
 
 # Outcomes
 ### Outcome standardization methods:
-Percentage formula is equal to (Raw Score/Max Score) * 100
+**Percentage formula**
 
-Relative cutoff score formula is equal to -(Danger Line - Raw Score)/(Danger Line) if the score is below the danger line or (Raw Score - Danger Line)/(Max Score - Danger Line) if the score is above or equal to the danger line.
+$$
+\text{Percentage} = \frac{\text{Raw Score}}{\text{Max Score}} \times 100
+$$
+
+**Relative cutoff score formula**
+
+$$
+\text{Relative Cutoff Score} = \begin{cases}
+  -\dfrac{\text{Danger Line} - \text{Raw Score}}{\text{Danger Line}} & \text{if Raw Score} < \text{Danger Line} \\
+  +\dfrac{\text{Raw Score} - \text{Danger Line}}{\text{Max Score} - \text{Danger Line}} & \text{if Raw Score} \geq \text{Danger Line}
+\end{cases}
+$$
 
 Raw Score - The measurement_as_value given in the measurement table.
+
+Max Score - The highest score that can be received on a given cognitive test.
 
 Danger Line - The highest value of a cognitive test that points toward cognitive decline.
 
 
-***
+### Percentage Query Files
+Each test has its own dedicated SQL file for querying standardized percentage based scores. All queries return a `patient_id`, `datetime`, 'measurement_as_value', and a standardized score, and rely on `ml.scale` to get the measurements for the specific test.
 
-MMSE.sql - Queries a percentage score of MMSE along with patient_id and datetime.
+- **`MMSE.sql`** — Returns `patient_id`, `datetime`, `measurement_as_value`, and a percentage score for the Mini-Mental State Examination (MMSE).
+- **`MOCA.sql`** — Returns `patient_id`, `datetime`,`measurement_as_value`, and a percentage score for the Montreal Cognitive Assessment (MoCA).
+- **`Mini-Cog.sql`** — Returns `patient_id`, `datetime`,`measurement_as_value`, and a percentage score for the Mini-Cog assessment. 
 
-MOCA.sql - Queries a percentage score of MOCA along with patient_id and datetime.
+### Relative Cutoff Score Files
 
-Mini-Cog.sql - Queries a percentage score of Mini Cog along with patient_id and datetime.
+These files query a relative cutoff score for each test — a normalized score centered on the clinical danger line, where negative values fall below the threshold and positive values fall above it. All queries return a `patient_id`, `datetime`, `measurement_as_value`, and a standardized score, and rely on `ml.scale` to get the measurements for the specific test.
 
-***
+- **`MMSE_Cutoff.sql`** — Returns  `patient_id`, `datetime`,`measurement_as_value`, and a relative cutoff 
+  score for MMSE. 
+- **`MOCA_Cutoff.sql`** — Returns `patient_id`, `datetime`,`measurement_as_value`, and a relative cutoff 
+  score for MoCA. 
+- **`Mini-Cog_Cutoff.sql`** — Returns `patient_id`, `datetime`,`measurement_as_value`, and a relative cutoff 
+  score for Mini-Cog.
+### Master Queries
+These files combine results across all three tests into a single unified output using `UNION ALL`, making it easy to analyze or visualize all assessments together.
 
-MMSE.sql - Queries a relative cutoff score of MMSE along with patient_id and datetime.
 
-MOCA.sql - Queries a relative cutoff score of MOCA along with patient_id and datetime.
-
-Mini-Cog.sql - Queries a relative cutoff score of Mini Cog along with patient_id and datetime.
-***
-Master_Percentage.sql - A union of MMSE.sql, MOCA.sql & Mini-Cog.sql.
-
-Master_Cutoff.sql - A union of MMSE_Cutoff.sql, MOCA_Cutoff.sql & Mini-Cog_Cutoff.sql.
+- **`Master_Percentage.sql`** — A union of `MMSE.sql`, `MOCA.sql`, and `Mini-Cog.sql`. Returns percentage scores for all three tests in a single result set, with a column identifying which test each row belongs to.
+- **`Master_Cutoff.sql`** — A union of `MMSE_Cutoff.sql`, `MOCA_Cutoff.sql`, and `Mini-Cog_Cutoff.sql`. Returns relative cutoff scores for all three tests in a single result set, with a column identifying which test each row belongs to.
