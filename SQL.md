@@ -2,7 +2,7 @@
 
 
 # Outcomes
-### Outcome standardization methods:
+### Outcome standardization methods
 **Percentage formula**
 
 $$
