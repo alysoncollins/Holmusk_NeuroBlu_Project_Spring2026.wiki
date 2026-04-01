@@ -1,4 +1,37 @@
 # Predictors
+`Demographic_Predictors.sql`
+- **person_id** — displays patient's id for later combining tables
+- **age_at_index** — patients age when they were diagnosed
+- **sex** — patient's sex
+- **race** — patient's race
+- **ethnicity** — patient's ethnicity
+- **index_date** — date at which patient was diagnosed
+
+`Labs_Predictors.sql`
+- **person_id** — displays patient's id for later combining tables
+- **measurement_concept_id** — concept id for given lab
+- **measurement_procedure_concept_name** — name of procedure being preformed
+- **most_recent_score** — most recent resulting score of lab
+- **previous_score** — previous lab score
+- **rolling_mean_90d** — rolling 90 day mean of most recent lab
+- **rolling_median_90d** — rolling 90 day median of most recent lab
+- **abnormal_flag** — returns 1 when most recent score is outside of the given range_high and range_low of the patient's procedure. Otherwise is 0.
+
+`demographic_and_drug_exposure_predictors.sql`
+Contains the contents of `Demographic_Predictors.sql` as well as:
+- **drug_concept_id** — concept id of the given drug
+- **ingredient_level** — main ingredient of drug
+- **component_level** — specific drug components
+- **brand_level** — drug brand
+- **cumulative_days_exposed** — cumulative days exposed to given drug
+- **exposed_0_30d** — rolling window exposure flag 0 to 30 from `index_date`
+- **exposed_31_90d** — rolling window exposure flag 31 to 90 from `index_date`
+- **exposed_91_180d** — rolling window exposure flag 91 to 180 from `index_date`
+
+`Labs_Predictors.sql`
+- **person_id** — displays patient's id for later combining tables
+- **procedure_group_count_last_180_days** — counts number of distinct procedures within the 180 days before their most recent lab
+- **procedure_within_90_days** — returns 1 if patient had any procedures within 90 days leading up to their most recent lab date
 
 
 # Outcomes
