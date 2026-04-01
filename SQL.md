@@ -1,38 +1,78 @@
 # Predictors
-`Demographic_Predictors.sql`
-- **person_id** — displays patient's id for later combining tables
-- **age_at_index** — patients age when they were diagnosed
+
+### Demographic Predictors
+`Demographic_Predictors.sql` — Returns patient-level demographic information at time of diagnosis. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **age_at_index** — patient's age at time of diagnosis
 - **sex** — patient's sex
 - **race** — patient's race
 - **ethnicity** — patient's ethnicity
-- **index_date** — date at which patient was diagnosed
+- **index_date** — date of diagnosis
 
-`Labs_Predictors.sql`
-- **person_id** — displays patient's id for later combining tables
-- **measurement_concept_id** — concept id for given lab
-- **measurement_procedure_concept_name** — name of procedure being preformed
-- **most_recent_score** — most recent resulting score of lab
+### Lab Predictors
+`Labs_Predictors.sql` — Returns lab measurement data and derived metrics relative to each patient's most recent result. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **measurement_concept_id** — concept ID for the given lab
+- **measurement_procedure_concept_name** — name of the procedure being performed
+- **most_recent_score** — most recent resulting score of the lab
 - **previous_score** — previous lab score
-- **rolling_mean_90d** — rolling 90 day mean of most recent lab
-- **rolling_median_90d** — rolling 90 day median of most recent lab
-- **abnormal_flag** — returns 1 when most recent score is outside of the given range_high and range_low of the patient's procedure. Otherwise is 0.
+- **rolling_mean_90d** — rolling 90-day mean of the most recent lab
+- **rolling_median_90d** — rolling 90-day median of the most recent lab
+- **abnormal_flag** — returns `1` when the most recent score falls outside `range_high` or `range_low` for the patient's procedure; otherwise `0`
 
-`demographic_and_drug_exposure_predictors.sql`
-Contains the contents of `Demographic_Predictors.sql` as well as:
-- **drug_concept_id** — concept id of the given drug
-- **ingredient_level** — main ingredient of drug
+### Demographic and Drug Exposure Predictors
+`demographic_and_drug_exposure_predictors.sql` — Contains all fields from `Demographic_Predictors.sql`, plus the following drug exposure fields:
+- **drug_concept_id** — concept ID of the given drug
+- **ingredient_level** — main ingredient of the drug
 - **component_level** — specific drug components
 - **brand_level** — drug brand
-- **cumulative_days_exposed** — cumulative days exposed to given drug
-- **exposed_0_30d** — rolling window exposure flag 0 to 30 from `index_date`
-- **exposed_31_90d** — rolling window exposure flag 31 to 90 from `index_date`
-- **exposed_91_180d** — rolling window exposure flag 91 to 180 from `index_date`
+- **cumulative_days_exposed** — cumulative days exposed to the given drug
+- **exposed_0_30d** — rolling window exposure flag, 0–30 days from `index_date`
+- **exposed_31_90d** — rolling window exposure flag, 31–90 days from `index_date`
+- **exposed_91_180d** — rolling window exposure flag, 91–180 days from `index_date`
 
-`Labs_Predictors.sql`
-- **person_id** — displays patient's id for later combining tables
-- **procedure_group_count_last_180_days** — counts number of distinct procedures within the 180 days before their most recent lab
-- **procedure_within_90_days** — returns 1 if patient had any procedures within 90 days leading up to their most recent lab date
+### Procedure Predictors
+`Labs_Predictors.sql` — Returns procedure utilization metrics relative to each patient's most recent lab date. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **procedure_group_count_last_180_days** — count of distinct procedures in the 180 days before the patient's most recent lab
+- **procedure_within_90_days** — returns `1` if the patient had any procedures within 90 days leading up to their most recent lab date; otherwise `0`# Predictors
 
+### Demographic Predictors
+`Demographic_Predictors.sql` — Returns patient-level demographic information at time of diagnosis. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **age_at_index** — patient's age at time of diagnosis
+- **sex** — patient's sex
+- **race** — patient's race
+- **ethnicity** — patient's ethnicity
+- **index_date** — date of diagnosis
+
+### Lab Predictors
+`Labs_Predictors.sql` — Returns lab measurement data and derived metrics relative to each patient's most recent result. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **measurement_concept_id** — concept ID for the given lab
+- **measurement_procedure_concept_name** — name of the procedure being performed
+- **most_recent_score** — most recent resulting score of the lab
+- **previous_score** — previous lab score
+- **rolling_mean_90d** — rolling 90-day mean of the most recent lab
+- **rolling_median_90d** — rolling 90-day median of the most recent lab
+- **abnormal_flag** — returns `1` when the most recent score falls outside `range_high` or `range_low` for the patient's procedure; otherwise `0`
+
+### Demographic and Drug Exposure Predictors
+`demographic_and_drug_exposure_predictors.sql` — Contains all fields from `Demographic_Predictors.sql`, plus the following drug exposure fields:
+- **drug_concept_id** — concept ID of the given drug
+- **ingredient_level** — main ingredient of the drug
+- **component_level** — specific drug components
+- **brand_level** — drug brand
+- **cumulative_days_exposed** — cumulative days exposed to the given drug
+- **exposed_0_30d** — rolling window exposure flag, 0–30 days from `index_date`
+- **exposed_31_90d** — rolling window exposure flag, 31–90 days from `index_date`
+- **exposed_91_180d** — rolling window exposure flag, 91–180 days from `index_date`
+
+### Procedure Predictors
+`Labs_Predictors.sql` — Returns procedure utilization metrics relative to each patient's most recent lab date. All queries return the following fields:
+- **person_id** — patient identifier for joining tables
+- **procedure_group_count_last_180_days** — count of distinct procedures in the 180 days before the patient's most recent lab
+- **procedure_within_90_days** — returns `1` if the patient had any procedures within 90 days leading up to their most recent lab date; otherwise `0`
 
 # Outcomes
 ### Outcome standardization methods
