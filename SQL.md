@@ -2,7 +2,7 @@
 
 ### Demographic Predictors
 `Demographic_Predictors.sql` — Returns patient-level demographic information at time of diagnosis. All queries return the following fields:
-- **person_id** — patient identifier for joining tables
+- **`person_id`** — patient identifier for joining tables
 - **age_at_index** — patient's age at time of diagnosis
 - **sex** — patient's sex
 - **race** — patient's race
