@@ -1,4 +1,4 @@
-# Cognitive Trajectory Classifier
+# NeuroBlu Cognitive Disease Trajectory Classifier
 
 A multiclass machine learning pipeline for predicting cognitive trajectory in patients diagnosed with Alzheimer's disease, dementia, or mild cognitive impairment (MCI). The model classifies each follow-up cognitive assessment as **IMPROVED**, **STABLE**, or **WORSE** relative to the patient's prior score.
 
