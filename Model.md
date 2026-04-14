@@ -4,24 +4,6 @@ A multiclass machine learning pipeline for predicting cognitive trajectory in pa
 
 ---
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Project Structure](#project-structure)
-- [Data Pipeline](#data-pipeline)
-  - [Cohort Definition](#cohort-definition)
-  - [Cognitive Scoring](#cognitive-scoring)
-  - [Drug Exposure Features](#drug-exposure-features)
-- [Models](#models)
-  - [Random Forest](#random-forest)
-  - [CatBoost](#catboost)
-  - [LightGBM](#lightgbm)
-  - [XGBoost](#xgboost)
-- [Feature Importance](#feature-importance)
-- [Target Variable](#target-variable)
-- [Dependencies](#dependencies)
-
----
 
 ## Overview
 
