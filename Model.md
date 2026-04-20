@@ -23,8 +23,8 @@ To run the project:
 4. The first time the project runs it will have to download the cohort dataset, subsequent runs will run based off the saved dataframe in the project
 5. Finally the accuracy results will be returned in the console and graphs will be created to show most important features
 
-(More details about graphing in [Results](https://github.com/alysoncollins/Holmusk_NeuroBlu_Project_Spring2026/wiki/Results))(Results page is W.I.P.)
 
+(More details about graphing in [Results](https://github.com/alysoncollins/Holmusk_NeuroBlu_Project_Spring2026/wiki/Shap-Visualization)
 
 ---
 
