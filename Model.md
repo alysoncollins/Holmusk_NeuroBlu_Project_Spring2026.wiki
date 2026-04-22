@@ -1,6 +1,6 @@
-# NeuroBlu Cognitive Disease Trajectory Classifier
+# NeuroBlu Cognitive Disease Classifier
 
-A multiclass machine learning pipeline for predicting cognitive trajectory in patients diagnosed with Alzheimer's disease, dementia, or mild cognitive impairment (MCI). The model classifies each follow-up cognitive assessment as **IMPROVED**, **STABLE**, or **WORSE** relative to the patient's prior score.
+A multiclass machine learning pipeline for predicting cognitive in patients diagnosed with Alzheimer's disease, dementia, or mild cognitive impairment (MCI). The model classifies each follow-up cognitive assessment as **IMPROVED**, or **WORSE** depending on if the test scored above or below the inflection point where the test could indicate a decline.
 
 ---
 
@@ -9,7 +9,7 @@ A multiclass machine learning pipeline for predicting cognitive trajectory in pa
 
 This pipeline extracts a patient cohort from an OMOP-structured clinical database, standardizes cognitive test scores across three validated instruments (MoCA, MMSE, Mini-Cog), and trains multiple tree-based classifiers to predict whether a patient's cognition improved, remained stable, or worsened between assessments.
 
-Each row in the training data represents a single follow-up cognitive assessment for a patient, labeled with the trajectory relative to their previous test.
+Each row in the training data represents a single follow-up cognitive assessment for a patient.
 
 ---
 
@@ -138,23 +138,6 @@ Each model reports the **top 10 features** by mean importance across all targets
 importance_df['average_importance'] = importance_df.mean(axis=1)
 importance_df.sort_values('average_importance', ascending=False).head(10)
 ```
-
----
-
-
-## Target Variable
-
-The target `trajectory` is derived from the change in `cutoff_score` between consecutive assessments for the same patient:
-
-| Label      | Condition                          |
-|------------|------------------------------------|
-| `IMPROVED` | `cutoff_score > prev_score`        |
-| `STABLE`   | `cutoff_score == prev_score`       |
-| `WORSE`    | `cutoff_score < prev_score`        |
-
-> `BASELINE` rows (first assessment, no prior score) are excluded from training via `WHERE prev_score IS NOT NULL` in the SQL.
-
-Labels are integer-encoded with `LabelEncoder` prior to training. The train/test split uses `stratify=TargetY` to preserve class proportions.
 
 ---
 
