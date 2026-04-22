@@ -13,6 +13,7 @@ This wiki documents the full machine learning pipeline for identifying clinical 
 |---|---|
 | [Model](#Model) | Walkthrough of the classifier machine learning model|
 | [SQL](#SQL) | Explanation of exploratory and model SQL queries |
+|[Visualization](https://github.com/alysoncollins/Holmusk_NeuroBlu_Project_Spring2026/wiki/Shap-Visualization) | Explanation of graphing function |
 
 ---
 
